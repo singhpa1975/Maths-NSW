@@ -25,10 +25,10 @@ export function ActionForm({ action, children, className, reset, style, onOk }: 
   );
 }
 
-export function Submit({ children, className = 'btn', confirm, name, value }: { children: React.ReactNode; className?: string; confirm?: string; name?: string; value?: string }) {
+export function Submit({ children, className = 'btn', confirm, name, value, disabled }: { children: React.ReactNode; className?: string; confirm?: string; name?: string; value?: string; disabled?: boolean }) {
   const { pending } = useFormStatus();
   return (
-    <button className={className} disabled={pending} name={name} value={value}
+    <button className={className} disabled={pending || disabled} name={name} value={value}
       onClick={(e) => { if (confirm && !window.confirm(confirm)) e.preventDefault(); }}>
       {pending ? 'Saving…' : children}
     </button>

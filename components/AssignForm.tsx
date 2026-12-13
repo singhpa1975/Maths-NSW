@@ -1,10 +1,10 @@
 'use client';
 import { useState } from 'react';
 import { ActionForm, Submit, type ActionState } from './ActionForm';
-import { MathText } from './Math';
+import { MathText, QuestionPrompt } from './Math';
 import { qTypeLabel, type QType } from '@/lib/types';
 
-type L = { id: string; title: string; course: string; topic: string; questions: { id: string; prompt: string; type: QType; marks: number; inLesson: boolean }[] };
+type L = { id: string; title: string; course: string; topic: string; questions: { id: string; prompt: string; image_path: string; type: QType; marks: number; inLesson: boolean }[] };
 
 export function AssignForm({ classes, lessons, classId, lessonId, due, action }: {
   classes: { id: string; name: string }[]; lessons: L[]; classId: string; lessonId: string; due: string;
@@ -31,7 +31,7 @@ export function AssignForm({ classes, lessons, classId, lessonId, due, action }:
         {lesson ? lesson.questions.map((q) => (
           <label key={`${lid}-${q.id}`} className="opt">
             <input type="checkbox" name="q" value={q.id} defaultChecked={q.inLesson} />
-            <span><MathText text={q.prompt} /> <span className="mut small">· {qTypeLabel[q.type]}, {q.marks} mk{q.inLesson ? '' : ' · from the topic bank'}</span></span>
+            <span><QuestionPrompt q={q} className="" small /> <span className="mut small">· {qTypeLabel[q.type]}, {q.marks} mk{q.inLesson ? '' : ' · from the topic bank'}</span></span>
           </label>
         )) : <p className="mut small">Pick a lesson to see its questions. You can add extra questions from the same topic.</p>}
         {lesson && !lesson.questions.length && <p className="mut small">This topic has no questions yet.</p>}

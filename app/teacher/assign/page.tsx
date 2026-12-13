@@ -17,7 +17,7 @@ export default async function Assign({ searchParams }: { searchParams: Promise<{
     sb.from('courses').select('id, name, years, position').order('position'),
     sb.from('topics').select('id, course_id, code, name, position').order('position'),
     sb.from('lessons').select('id, title, topic_id, position').order('position'),
-    sb.from('questions').select('id, topic_id, lesson_id, prompt, type, marks, position').order('position'),
+    sb.from('questions').select('id, topic_id, lesson_id, prompt, type, marks, position, image_path').order('position'),
     sb.from('assignments').select('*').in('class_id', classes.map((c) => c.id)).order('due', { ascending: false }),
   ]);
   const lessons = (cs ?? []).flatMap((c) => (ts ?? []).filter((t) => t.course_id === c.id).flatMap((t) =>
@@ -25,7 +25,7 @@ export default async function Assign({ searchParams }: { searchParams: Promise<{
       id: l.id, title: l.title, course: `${c.years} · ${c.name}`, topic: topicLabel(t),
       questions: (qs ?? []).filter((q) => q.topic_id === t.id)
         .sort((a, b) => Number(b.lesson_id === l.id) - Number(a.lesson_id === l.id))
-        .map((q) => ({ id: q.id, prompt: q.prompt, type: q.type as QType, marks: Number(q.marks), inLesson: q.lesson_id === l.id })),
+        .map((q) => ({ id: q.id, prompt: q.prompt, image_path: q.image_path ?? '', type: q.type as QType, marks: Number(q.marks), inLesson: q.lesson_id === l.id })),
     }))));
   const set = (as ?? []) as Assignment[];
   return (

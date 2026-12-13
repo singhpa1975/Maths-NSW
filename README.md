@@ -20,8 +20,9 @@ You need a free [Supabase](https://supabase.com) account and a free [Vercel](htt
 
 1. In Supabase, click **New project**. Pick a region near you (for example *Sydney*) and set a database password.
 2. Open **SQL Editor**, paste the whole of `supabase/migrations/0001_schema.sql` and click **Run**. This creates the tables, the security rules that decide who can see what, the marking functions and the file storage.
-3. In a new query, paste `supabase/seed.sql` and click **Run**. This loads the NSW courses, topics and sample lessons. It's safe to run again.
-4. Go to **Authentication → Sign In / Providers** and turn **off** "Allow new users to sign up". Accounts are created by the administrator inside the app.
+3. In a new query, paste `supabase/migrations/0002_question_images.sql` and click **Run**. This lets questions have an image.
+4. In a new query, paste `supabase/seed.sql` and click **Run**. This loads the NSW courses, topics and sample lessons. It's safe to run again.
+5. Go to **Authentication → Sign In / Providers** and turn **off** "Allow new users to sign up". Accounts are created by the administrator inside the app.
 
 ### 2. Create your administrator account
 
@@ -71,6 +72,8 @@ Everything below is done by an administrator in the app. No code is needed.
 - Start a line with `## ` to make a heading.
 - Start lines with `- ` to make a list.
 - Leave a blank line between paragraphs.
+
+**Question images.** Every question can have one image: a diagram, graph, table or a screenshot of the whole question. In the question editor, choose a file, drag one in, or click the image box and paste a screenshot (Ctrl+V or ⌘V). With an image, typing the question text is optional. Press Enter in the question box to start a new line, for example before parts (a) and (b).
 
 **Videos.** Paste a YouTube or Vimeo link and it plays inside the lesson. Or upload an MP4 file (up to 50 MB on Supabase's free plan). For longer videos, YouTube with the video set to *Unlisted* works well.
 

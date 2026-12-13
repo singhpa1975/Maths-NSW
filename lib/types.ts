@@ -9,7 +9,7 @@ export type Lesson = {
 export type QType = 'num' | 'mc' | 'written';
 export type Question = {
   id: string; topic_id: string; lesson_id: string | null; type: QType; prompt: string; options: string[];
-  marks: number; position: number;
+  marks: number; position: number; image_path: string;
 };
 export type QuestionKey = { question_id: string; answer: string; solution: string };
 export type Klass = { id: string; name: string; course_id: string | null; teacher_id: string | null };

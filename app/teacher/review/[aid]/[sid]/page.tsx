@@ -4,7 +4,7 @@ import { requireRole } from '@/lib/auth';
 import { createClient } from '@/lib/supabase/server';
 import { names } from '@/lib/teacher';
 import { signedUrls } from '@/lib/signed';
-import { MathText } from '@/components/Math';
+import { MathText, QuestionPrompt } from '@/components/Math';
 import { MarkForm } from '@/components/MarkForm';
 import { Crumbs } from '@/components/ui';
 import { fmtDate } from '@/lib/util';
@@ -40,8 +40,8 @@ export default async function Review({ params }: { params: Promise<{ aid: string
             <div key={id} className="card split">
               <div>
                 <div className="row between"><span className="qn">Question {i + 1}</span><span className="small mut">{qTypeLabel[q.type]} · {q.marks} marks</span></div>
-                <MathText as="div" className="lesson" text={q.prompt} />
-                {k && (k.answer || k.solution) && <p className="fb ok small"><b>Answer:</b> <MathText text={q.type === 'mc' ? q.options[Number(k.answer)] ?? '' : k.answer} /> <MathText text={k.solution} /></p>}
+                <QuestionPrompt q={q} />
+                {k && (k.answer || k.solution) && <div className="fb ok small"><b>Answer:</b> <MathText text={q.type === 'mc' ? q.options[Number(k.answer)] ?? '' : k.answer} /> <MathText as="div" text={k.solution} lines /></div>}
               </div>
               <div>
                 {!r ? <p className="mut">Not answered yet.</p> : (

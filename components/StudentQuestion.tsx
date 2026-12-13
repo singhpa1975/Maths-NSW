@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { MathText } from './Math';
+import { MathText, QuestionPrompt } from './Math';
 import { answerQuestion, submitWritten } from '@/app/student/actions';
 import { createClient } from '@/lib/supabase/client';
 import { shrinkImage } from '@/lib/image';
@@ -51,7 +51,7 @@ export function StudentQuestion({ q, n, assignmentId, resp, locked, imageUrl }: 
   return (
     <div className="q">
       <div className="row between"><span className="qn">Question {n}</span><span className="mut small">{qTypeLabel[q.type]} · {q.marks} mark{Number(q.marks) === 1 ? '' : 's'}</span></div>
-      <MathText as="div" text={q.prompt} className="lesson" />
+      <QuestionPrompt q={q} />
 
       {q.type === 'num' && (
         <div className="row" style={{ marginTop: 10 }}>

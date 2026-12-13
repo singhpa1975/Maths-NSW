@@ -4,7 +4,7 @@ import { myWork } from '@/lib/student';
 import { studentScore } from '@/lib/progress';
 import { names } from '@/lib/teacher';
 import { Bar, Empty, PageHead } from '@/components/ui';
-import { MathText } from '@/components/Math';
+import { MathText, QuestionPrompt } from '@/components/Math';
 import { fmtDate } from '@/lib/util';
 import type { Question } from '@/lib/types';
 
@@ -14,7 +14,7 @@ export default async function Results() {
   const { data: notes } = await sb.from('comments').select('*').eq('student_id', me.id).order('created_at', { ascending: false });
   const who = await names(sb, (notes ?? []).map((n) => n.teacher_id).filter(Boolean));
   const marked = d.responses.filter((r) => r.status === 'marked').sort((x, y) => y.updated_at.localeCompare(x.updated_at)).slice(0, 30);
-  const { data: qs } = marked.length ? await sb.from('questions').select('id, prompt, marks, type').in('id', marked.map((r) => r.question_id)) : { data: [] };
+  const { data: qs } = marked.length ? await sb.from('questions').select('id, prompt, marks, type, image_path').in('id', marked.map((r) => r.question_id)) : { data: [] };
   return (
     <>
       <PageHead kicker="Student" title="Results and feedback">Your marks for each piece of work, and every comment from your teachers.</PageHead>
@@ -52,7 +52,7 @@ export default async function Results() {
               return (
                 <div key={r.id} className="card">
                   <div className="row between"><span className="small mut">{d.assignments.find((a) => a.id === r.assignment_id)?.title}</span><b className="small">{r.mark}/{q.marks}</b></div>
-                  <MathText as="div" text={q.prompt} />
+                  <QuestionPrompt q={q} className="" />
                   <p className="small" style={{ margin: '6px 0 0' }}><MathText text={r.feedback ?? ''} /></p>
                 </div>
               );

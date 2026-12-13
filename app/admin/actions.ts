@@ -96,9 +96,11 @@ export async function saveQuestion(id: string | null, _: S, fd: FormData): Promi
   const row = {
     topic_id: str(fd, 'topic_id'), lesson_id: str(fd, 'lesson_id') || null, type, prompt: str(fd, 'prompt'),
     options: type === 'mc' ? options : [], marks: Math.max(0.5, Number(fd.get('marks')) || 1), position: int(fd, 'position'),
+    image_path: str(fd, 'image_path'),
   };
+  if (row.image_path && !/^questions\/[\w-]+\.[a-z0-9]+$/i.test(row.image_path)) return { error: 'That image upload did not work. Please add it again.' };
   if (!['num', 'mc', 'written'].includes(type)) return { error: 'Choose a question type.' };
-  if (!row.topic_id || !row.prompt) return { error: 'Choose a topic and write the question.' };
+  if (!row.topic_id || (!row.prompt && !row.image_path)) return { error: 'Choose a topic, and write the question or add an image of it.' };
   if (type === 'num' && parseNumber(answer) === null) return { error: 'Give the correct answer as a number, for example -2, 0.75 or 3/4.' };
   if (type === 'mc') {
     const i = Number(answer);
@@ -107,8 +109,10 @@ export async function saveQuestion(id: string | null, _: S, fd: FormData): Promi
   }
   let qid = id;
   if (id) {
+    const { data: old } = await sb.from('questions').select('image_path').eq('id', id).maybeSingle();
     const { error } = await sb.from('questions').update(row).eq('id', id);
     if (error) return { error: error.message };
+    if (old?.image_path && old.image_path !== row.image_path) await sb.storage.from('lesson-media').remove([old.image_path]);
   } else {
     const { data, error } = await sb.from('questions').insert(row).select('id').single();
     if (error) return { error: error.message };
@@ -124,8 +128,11 @@ export async function saveQuestion(id: string | null, _: S, fd: FormData): Promi
 
 export async function deleteQuestion(id: string): Promise<S> {
   const { sb } = await asAdmin();
+  const { data: old } = await sb.from('questions').select('image_path').eq('id', id).maybeSingle();
   const { error } = await sb.from('questions').delete().eq('id', id);
-  return error ? { error: error.message } : ok('Question deleted.');
+  if (error) return { error: error.message };
+  if (old?.image_path) await sb.storage.from('lesson-media').remove([old.image_path]);
+  return ok('Question deleted.');
 }
 
 /* ---------- accounts ---------- */

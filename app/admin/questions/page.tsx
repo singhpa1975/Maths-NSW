@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
 import { PageHead, Empty } from '@/components/ui';
-import { MathText } from '@/components/Math';
+import { MathText, QuestionPrompt } from '@/components/Math';
 import { ActionForm, Submit } from '@/components/ActionForm';
 import { TopicSelect } from '@/components/TopicSelect';
 import { topicOptions } from '@/lib/options';
@@ -38,7 +38,7 @@ export default async function Bank({ searchParams }: { searchParams: Promise<{ t
             <tbody>
               {qs.map((q) => (
                 <tr key={q.id}>
-                  <td style={{ minWidth: 240 }}><MathText text={q.prompt} /></td>
+                  <td style={{ minWidth: 240 }}><QuestionPrompt q={q} className="" small /></td>
                   <td className="small">{tmap.get(q.topic_id)?.label}<br /><span className="mut">{tmap.get(q.topic_id)?.course}</span></td>
                   <td className="small">{q.lessons ? <Link href={`/learn/lesson/${q.lesson_id}`}>{q.lessons.title}</Link> : <span className="mut">–</span>}</td>
                   <td className="small">{qTypeLabel[q.type]}</td>
